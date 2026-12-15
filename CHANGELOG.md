@@ -5,10 +5,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Unreleased
+--
+
+---
+
+### [v0.4.1](https://github.com/decodelabs/prophet-openai/commits/v0.4.1) - 15th December 2026
+
 - Updated `openai-php/client` requirement to `^0.22`
 - Changed default fallback model from `gpt-4o-mini` to `gpt-6-luna`
 - Targeted PHP 8.5 in static analysis
 - Updated Effigy config
+
+[Full list of changes](https://github.com/decodelabs/prophet-openai/compare/v0.4.0...v0.4.1)
 
 ---
 
