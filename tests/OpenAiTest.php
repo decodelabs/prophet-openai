@@ -35,14 +35,14 @@ class OpenAiTest extends TestCase
             CreateResponse::fake()
         ]));
 
-        self::assertSame('gpt-4o-mini', $platform->getDefaultModel(Medium::Text));
+        self::assertSame('gpt-6-luna', $platform->getDefaultModel(Medium::Text));
     }
 
     public function testRespondUsesResponsesApiWithInstructionsAndInput(): void
     {
         $client = new ClientFake([
             CreateResponse::fake([
-                'model' => 'gpt-4o-mini',
+                'model' => 'gpt-6-luna',
                 'output' => [
                     [
                         'id' => 'msg_1',
@@ -81,7 +81,7 @@ class OpenAiTest extends TestCase
 
         $client->assertSent(ResponsesResource::class, function (string $method, array $payload): bool {
             return $method === 'create' &&
-                $payload['model'] === 'gpt-4o-mini' &&
+                $payload['model'] === 'gpt-6-luna' &&
                 $payload['instructions'] === 'Base instructions' &&
                 $payload['input'] === 'Subject=subject-1' &&
                 $payload['temperature'] === 0.4 &&
@@ -120,7 +120,7 @@ class OpenAiTest extends TestCase
     {
         $client = new ClientFake([
             CreateResponse::fake([
-                'model' => 'gpt-4o-mini',
+                'model' => 'gpt-6-luna',
                 'output' => [
                     [
                         'id' => 'msg_1',
@@ -160,7 +160,7 @@ class OpenAiTest extends TestCase
     {
         $client = new ClientFake([
             CreateResponse::fake([
-                'model' => 'gpt-4o-mini'
+                'model' => 'gpt-6-luna'
             ], strategy: OverrideStrategy::Replace)
         ]);
 
@@ -181,7 +181,7 @@ class OpenAiTest extends TestCase
     {
         $client = new ClientFake([
             CreateResponse::fake([
-                'model' => 'gpt-4o-mini',
+                'model' => 'gpt-6-luna',
                 'output' => [
                     [
                         'id' => 'msg_1',

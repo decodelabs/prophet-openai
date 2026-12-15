@@ -32,6 +32,6 @@ class ModelPolicy
             );
         }
 
-        return 'gpt-4o-mini';
+        return 'gpt-6-luna';
     }
 }
